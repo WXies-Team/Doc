@@ -15,7 +15,7 @@ outline: deep
 | 返回格式 | `JSON`（UTF-8） |
 | 鉴权方式 | `Authorization: Bearer <API密钥>`，见下方「鉴权」 |
 | 调用对象 | 本人名下短链；通过密钥调用时，创建与编辑仅限**链接（url）类型**，文本/Markdown 只能网页端维护 |
-| 管理页面 | `https://tio.fyi/`（登录后管理短链） |
+| 管理页面 | `https://tio.fyi/`（短链，登录后管理）、`https://tio.fyi/api-key`（API 密钥） |
 
 :::warning 旧接口已下线
 `https://tio.fyi/api.php?action=...` 返回 HTTP `410`，请迁移到本页的 `/api/v1` 接口。
