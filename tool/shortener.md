@@ -17,11 +17,6 @@ outline: deep
 | 调用对象 | 本人名下短链；通过密钥调用时，创建与编辑仅限**链接（url）类型**，文本/Markdown 只能网页端维护 |
 | 管理页面 | `https://tio.fyi/`（短链，登录后管理）、`https://tio.fyi/api-key`（API 密钥） |
 
-:::warning 旧接口已下线
-`https://tio.fyi/api.php?action=...` 返回 HTTP `410`，请迁移到本页的 `/api/v1` 接口。
-短链本身不受影响：`https://tio.fyi/{code}` 仍然照常跳转。
-:::
-
 ## 鉴权
 
 每个用户拥有唯一 API 密钥，**一把密钥对应一个用户**，仅可操作该用户名下的短链。
@@ -248,7 +243,6 @@ curl -X DELETE 'https://tio.fyi/api/v1/links/13' \
 | `404` | `not_found` | 短链不存在或不属于当前用户（不区分两者，避免枚举） |
 | `405` | `method_not_allowed` | 路径存在但不支持该请求方法 |
 | `409` | `code_taken` / `code_reserved` | 代码已被占用 / 命中保留字 |
-| `410` | `api_moved` | 调用了已下线的旧 `api.php` |
 | `422` | `invalid_url` / `invalid_code` / `type_not_supported` | 目标链接非法 / 代码格式非法 / 密钥调用非链接类型 |
 | `500` | `server_error` | 数据库或服务器异常 |
 
