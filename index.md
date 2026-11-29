@@ -12,13 +12,13 @@ hero:
       text: 浏览 API 文档
       link: /tool/
 features:
-  - icon: 🛠️
-    title: 实用工具
-    details: 各种实用工具的 API 文档
-  - icon: 📖
-    title: 开源文档
-    details: 基于 VitePress 构建的文档站点
-  - icon: 🚀
-    title: 快速部署
-    details: 自动化部署脚本，实时更新
+  - title: 获取 QQ 头像
+    details: 通过 QQ 号获取用户头像
+    link: /tool/qava
+  - title: 必应每日壁纸
+    details: 获取必应每日壁纸图片
+    link: /tool/bing
+  - title: 短链服务
+    details: 创建、查询、编辑与删除短链，支持自定义代码、过期与次数上限
+    link: /tool/shortener
 ---
