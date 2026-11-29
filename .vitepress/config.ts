@@ -7,9 +7,9 @@ export default defineConfig({
   description: 'We Quest On and On',
   head: [
     // 与 Homepage 同一套图标（同一份 Apple 网格产物），本地托管不再跨站热链
-    ['link', { rel: 'icon', href: '/favicon.ico?v=2', sizes: '32x32' }],
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/icons/icon.svg?v=2' }],
-    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png?v=2' }],
+    ['link', { rel: 'icon', href: '/favicon.ico', sizes: '32x32' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/icons/icon.svg' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
     ['meta', { property: 'og:image', content: '/icons/og-512.png' }]
   ],
   outDir: './dist',
