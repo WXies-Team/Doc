@@ -5,7 +5,7 @@ hero:
   name: WXies Team
   text: Documents
   image:
-    src: /icon.svg
+    src: /icons/icon.svg
     alt: logo
   actions:
     - theme: brand
