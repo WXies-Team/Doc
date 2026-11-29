@@ -15,6 +15,9 @@ Do not run `npm run count` — its script (`scripts/count.ts`) does not exist; `
 
 On a dependency error run `npm install` first (local `node_modules`/lockfile can lag `package-lock.json`) — the build gate itself is the Definition of done below.
 
+## 图标
+- 不自绘：`public/` 下 7 个文件是 Homepage 同一套的副本；Homepage 图标更新后重新复制并提交。
+
 ## Context loading
 
 | Task | Read |
