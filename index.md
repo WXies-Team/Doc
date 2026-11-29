@@ -9,10 +9,7 @@ hero:
     alt: logo
   actions:
     - theme: brand
-      text: 开始阅读
-      link: /tool/
-    - theme: alt
-      text: 工具文档
+      text: 浏览 API 文档
       link: /tool/
 features:
   - icon: 🛠️

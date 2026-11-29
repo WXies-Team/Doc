@@ -40,7 +40,7 @@ export default defineConfig({
       {
         text: 'API 文档',
         items: [
-          { text: '工具概览', link: '/tool/' },
+          { text: 'API 文档', link: '/tool/' },
           { text: '获取 QQ 头像', link: '/tool/qava' },
           { text: '获取 QQ 群头像', link: '/tool/qgava' },
           { text: '必应每日壁纸', link: '/tool/bing' },
