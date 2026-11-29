@@ -14,3 +14,10 @@
   --vp-c-brand-3: #3482ff;
   --vp-c-brand-soft: rgba(92, 147, 255, 0.16);
 }
+
+/* Apple 图标投影：纯黑、offset ≈ 尺寸 1%、blur ≈ 4%、alpha 30% */
+.VPNavBarTitle .VPImage.logo,
+.VPHomeHero .image .VPImage,
+.VPImage.logo {
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.3));
+}
