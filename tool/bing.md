@@ -166,10 +166,6 @@ https://api.horatio.cn/tool/bing.php?day=-1&size=1366x768
 | `200` | `info=true` 时返回图片信息 JSON |
 | `502` | 无法获取必应壁纸数据（上游失败），请稍后重试 |
 
-:::warning 版权声明
-部分代码来自互联网，如有侵权请前往 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 要求删除
-:::
-
 :::tip 问题反馈
 遇到问题请前往 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 提问
 :::
