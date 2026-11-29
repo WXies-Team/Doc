@@ -5,7 +5,7 @@ hero:
   name: WXies Team
   text: Documents
   image:
-    src: //wxies.cn/favicon.png
+    src: /icon.svg
     alt: logo
   actions:
     - theme: brand
