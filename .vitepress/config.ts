@@ -9,7 +9,6 @@ export default defineConfig({
     // 与 Homepage 同一套图标（同一份 Apple 网格产物），本地托管不再跨站热链
     ['link', { rel: 'icon', href: '/favicon.ico', sizes: '32x32' }],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/icon.svg' }],
-    ['link', { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icon-192.png' }],
     ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
     ['meta', { property: 'og:image', content: '/og-512.png' }]
   ],
