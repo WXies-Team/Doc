@@ -13,7 +13,7 @@ outline: deep
 | 接口地址 | `https://tio.fyi/api/v1` |
 | 请求方法 | `GET` / `POST` / `PATCH` / `DELETE`，见各接口 |
 | 返回格式 | `JSON`（UTF-8） |
-| 鉴权方式 | `Authorization: Bearer <API密钥>`，见下方「鉴权」 |
+| 鉴权方式 | `Authorization: Bearer <API密钥>`，见「鉴权」 |
 | 调用对象 | 本人名下短链；通过密钥调用时，创建与编辑仅限**链接（url）类型**，文本/Markdown 只能网页端维护 |
 | 管理页面 | `https://tio.fyi/`（短链，登录后管理）、`https://tio.fyi/api-key`（API 密钥） |
 
