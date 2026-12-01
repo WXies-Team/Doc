@@ -1,5 +1,4 @@
-# docker / cargo / maven / bundler
-# Shared starter: ~/.config/opencode/templates/registry.yaml (templates/dependabot.yml entry)
+# 本仓生态：npm、github-actions。新增生态按 ~/.config/opencode/templates/dependabot.yml 补齐 schedule、cooldown 与 groups。
 version: 2
 updates:
   - package-ecosystem: "npm"
