@@ -1,49 +1,61 @@
 # AGENTS.md — Doc
 
-VitePress doc site served at `doc.horatio.cn` — the whole site is the root-level `.md` files; pushing `main` builds via self-hosted Actions and rsyncs `dist/` to the live site root (a doc edit deploys immediately).
+VitePress 文档站，服务 `doc.horatio.cn`；全站就是根目录的 `.md` 文件。推送 `main` 由自托管 Actions 构建，再把 `dist/` rsync 到线上站点根目录——改文档即部署。
 
-## Commands
+## 命令
 
-| Purpose | Command |
+| 用途 | 命令 |
 | --- | --- |
-| Install dependencies | `npm install` |
-| Local preview | `npm run dev` |
-| Build / verification | `npm run build` → `dist/`; CI check = `dist/index.html` exists |
-| Single test / lint | none — `npm run build` is the only gate |
+| 安装依赖 | `npm install` |
+| 本地预览 | `npm run dev` |
+| 构建与校验 | `npm run build` → `dist/`；CI 检查 = `dist/index.html` 存在 |
+| 单个测试与 lint | 无——`npm run build` 是唯一门禁 |
 
-Do not run `npm run count` — its script (`scripts/count.ts`) does not exist; `npm run build` is the only gate.
+不要跑 `npm run count`，它调用的 `scripts/count.ts` 不存在。依赖报错先 `npm install` 再判断构建结果，本地 `node_modules` 与锁文件可能落后于 `package-lock.json`。
 
-On a dependency error run `npm install` first (local `node_modules`/lockfile can lag `package-lock.json`) — the build gate itself is the Definition of done below.
+## 领域规则
 
-## 图标
-- 不自绘：`public/` 下 7 个文件是 Homepage 同一套的副本；Homepage 图标更新后重新复制并提交。
+### 内容
 
-## Context loading
+- 不在 `sidebar` 里的页面无法到达（导航只有首页链接）。
+- `privacy.md` 与 `terms.md` 必须与真实产品行为一致（两个日记、auth、奇奇岛、tio.fyi），两边同改。
+- 写 API 错误段前先用 curl 拿到真实状态码与响应体。
 
-| Task | Read |
+### 图标
+
+- 不自绘：`public/` 下 7 个文件是 Homepage 同一套的副本；Homepage 图标更新后重新复制并提交。规则见 `~/.config/opencode/docs/icons.md`。
+
+## 按需阅读
+
+| 任务 | 读什么 |
 | --- | --- |
-| Nav/sidebar/outDir/`srcExclude`/`emptyOutDir` | `.vitepress/config.ts` |
-| Deploy semantics and exclusions | `ci/deploy-managed.sh`, `ci/deploy-exclude.txt` |
-| Legal pages | `privacy.md`, `terms.md` |
-| API docs pattern | `tool/*.md` |
-| Global rules | `~/.config/opencode/AGENTS.md` |
+| 导航、侧栏、outDir、`srcExclude`、`emptyOutDir` | `.vitepress/config.ts` |
+| 部署语义与排除 | `ci/deploy-managed.sh`、`ci/deploy-exclude.txt`、`~/.config/opencode/docs/deploy.md` |
+| 法务页 | `privacy.md`、`terms.md` |
+| 接口文档范式 | `tool/*.md` |
+| 全局规则 | `~/.config/opencode/AGENTS.md` |
 
-## Boundaries
+## 边界
 
-### Always
-- Adding or removing a page → update the `sidebar` in `.vitepress/config.ts` in the same change (nav only has the home link); a page not in the sidebar is unreachable.
-- Editing legal text → update that page's `**生效日期：**` line; privacy/terms must match real product behavior (two diaries, auth, Qiqi Island, tio.fyi) — change both sides together.
-- API error sections: curl the real status codes/bodies first.
+### 始终
 
-### Ask first
-- Editing `.github/workflows/deploy.yml` or the `vite.build` config, or bumping vitepress/vite a major version; re-adding on-site search (off for deterministic builds).
-- Large changes to the fixed section structure of `tool/*.md` pages — follow an existing page first.
+- 增删页面同批改 `.vitepress/config.ts` 的 `sidebar`。
+- 改法务文案同批更新该页的 `**生效日期：**` 行。
 
-### Never
-- Hand-edit or commit `dist/` — edit `.md` only; set `emptyOutDir` back to `true` — keep `false` for mtime stability.
-- Re-add a `search` config.
-- Add panel-managed files (`.user.ini`, `.htaccess`, `.well-known/`) to the repo — they are rsync-excluded.
+### 先问
 
-## Definition of done
+- 改 `.github/workflows/deploy.yml` 或 `vite.build` 配置，vitepress/vite 升大版本，或重新开启站内搜索（为构建确定性而关）。
+- 大改 `tool/*.md` 页面的固定章节结构——先照现有页面做。
 
-`npm run build` exits 0 and `dist/index.html` exists; an added/removed page also updated the `sidebar` in `.vitepress/config.ts`; legal-text edits refreshed that page's `**生效日期：**`.
+### 禁止
+
+- 手改或提交 `dist/`，只改 `.md`。
+- 把 `emptyOutDir` 改回 `true`——保持 `false` 以稳定 mtime。
+- 再把 `search` 配置加回来。
+- 把面板管理的文件（`.user.ini`、`.htaccess`、`.well-known/`）放进仓库——它们被 rsync 排除。
+
+## 完成标准
+
+- `npm run build` 退出 0，且 `dist/index.html` 存在。
+- 增删页面时 `.vitepress/config.ts` 的 `sidebar` 已同步。
+- 法务文案改动后该页 `**生效日期：**` 已更新。
