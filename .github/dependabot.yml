@@ -1,4 +1,4 @@
-# 本仓生态：npm、github-actions。新增生态按 ~/.config/opencode/templates/dependabot.yml 补齐 schedule、cooldown 与 groups。
+# 本仓生态：npm、github-actions。新增生态按相同结构补齐 schedule、cooldown 与 groups。
 version: 2
 updates:
   - package-ecosystem: "npm"

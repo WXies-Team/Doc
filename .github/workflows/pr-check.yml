@@ -1,7 +1,6 @@
 name: pr-check
 
-# PR 轻量检查：能装能构建，Renovate automerge 的依据（renovate.json 检查级规则
-# platformAutomerge: false，等的是本 workflow 的 check run）。deploy.yml 是部署流水线
+# PR 轻量检查：能装能构建。deploy.yml 是部署流水线
 #（push main 触发），与本检查互不干扰——这里只构建验证，不 rsync。
 on:
   pull_request:
