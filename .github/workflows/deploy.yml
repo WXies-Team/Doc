@@ -67,5 +67,52 @@ jobs:
           trap 'rm -f "$KEY"' EXIT
           SSH_OPTS=(-i "$KEY" -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$KNOWN" -o BatchMode=yes)
           ssh "${SSH_OPTS[@]}" "$USER@$HOST" "mkdir -p '$DIR' && rm -rf '$DIR/.git' '$DIR/.github' '$DIR/.gitignore' '$DIR/.gitattributes' '$DIR/HANDOFF.md' '$DIR/AGENTS.md' && find '$DIR' -name .gitkeep -delete"
-          DEPLOY_HOST="$USER@$HOST" DEPLOY_DEST="$DIR" DEPLOY_SSH_KEY="$KEY" \
-            bash ci/deploy-managed.sh dist ci/deploy-exclude.txt -c --no-times
+          # 清单式部署（原 ci/deploy-managed.sh 逐字搬进来）：只上传清单内文件，只删上次
+          # 部署过而本次不含的文件；从未进清单的服务器数据一律不碰。
+          cat > "$RUNNER_TEMP/exclude.txt" <<'EXCL'
+          # VCS 元数据与仓库专用文件：从不上传，从不删除。
+          .git/*
+          .github/*
+          .gitignore
+          .gitattributes
+          .gitmodules
+          AGENTS.md
+          CLAUDE.md
+          HANDOFF.md
+          # 面板 / 服务端托管文件：从不上传，从不删除。
+          .user.ini
+          .htaccess
+          .well-known/*
+          # 密钥与凭据：本地 .env 或私钥绝不能进 web 根。
+          .env*
+          *.key
+          *.pem
+          id_rsa*
+          *.p12
+          
+          # 工具与日志。
+          node_modules/*
+          *.log
+          .gitkeep
+          EXCL
+          mapfile -t PATTERNS < <(sed -e 's/[[:space:]]*#.*$//' -e '/^[[:space:]]*$/d' "$RUNNER_TEMP/exclude.txt")
+          is_excluded() { local p=$1 pat; for pat in "${PATTERNS[@]}"; do case "$p" in $pat) return 0 ;; esac; done; return 1; }
+          NEW="$RUNNER_TEMP/new.txt"; OLD="$RUNNER_TEMP/old.txt"; DEL="$RUNNER_TEMP/del.txt"
+          : > "$NEW"
+          while IFS= read -r -d '' f; do f=${f#./}; is_excluded "$f" || printf '%s\n' "$f" >> "$NEW"; done < <(cd dist && find . -type f -print0)
+          KEYID=$(printf '%s' "$DIR" | sha256sum | cut -c1-16)
+          RMF="\$HOME/.deploy-manifests/$KEYID.files"
+          ssh "${SSH_OPTS[@]}" "$USER@$HOST" "cat \"$RMF\" 2>/dev/null || true" > "$OLD"
+          LC_ALL=C sort -o "$OLD" "$OLD"; LC_ALL=C sort -o "$NEW" "$NEW"; comm -23 "$OLD" "$NEW" > "$DEL"
+          if [ -s "$DEL" ]; then
+            echo "删除 $(wc -l < "$DEL") 个不再部署的文件"
+            ssh "${SSH_OPTS[@]}" "$USER@$HOST" "cd $(printf '%q' "$DIR") && while IFS= read -r p; do case \"\$p\" in /*|*..*) continue ;; esac; rm -f -- \"\$p\"; done" < "$DEL"
+          fi
+          RSH="ssh -i $KEY -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$KNOWN -o BatchMode=yes"
+          if [ -s "$NEW" ]; then
+            rsync -a -s -c --no-times --files-from="$NEW" -e "$RSH" "dist/" "$USER@$HOST:$DIR/"
+          else
+            echo "清单为空，跳过上传"
+          fi
+          ssh "${SSH_OPTS[@]}" "$USER@$HOST" "mkdir -p \"\$HOME/.deploy-manifests\" && cat > \"$RMF\"" < "$NEW"
+          echo "已部署 $(wc -l < "$NEW") 个文件到 $DIR"
