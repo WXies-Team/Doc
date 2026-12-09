@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths-ignore:
       - '.github/**'
+  # PR 只跑构建与产物校验，不上传（原来单独一份 pr-check.yml 与这里步骤完全重复）
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -50,6 +52,7 @@ jobs:
       # 未编辑文档的 Last-Modified 保持不变；--no-times 防止 -t 把源 mtime 刷到服务器。
       # .user.ini/.well-known 为面板托管保留；git 专用文件另由上面 ssh 清理
       - name: Deploy
+        if: github.event_name != 'pull_request'
         env:
           SSH_KEY: ${{ secrets.SERVER_SSH_KEY }}
           HOST: ${{ secrets.SERVER_HOST }}
