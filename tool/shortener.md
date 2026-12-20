@@ -34,9 +34,9 @@ outline: deep
 
 会话登录态优先：浏览器带着登录 Cookie 请求接口时，按登录用户处理，不读密钥。会话态的写操作需要携带 `X-CSRF-Token`（来自管理页注入的 `window.__BOOTSTRAP__.csrf`）；密钥调用不需要。
 
-> 网页登录会跳转到 auth.horatio.cn，使用 OpenID Connect 授权码流程（PKCE S256）。
-> 短链服务在服务端验证身份，通过 UserInfo 在线确认会话，并自动轮换刷新令牌。
-> 退出管理页时，短链服务会清除本地会话，并向 Auth 请求撤销本次登录的令牌。API 密钥仍然有效。
+> 网页登录会跳转到 auth.horatio.cn，使用 OpenID Connect 授权码流程（PKCE S256），申请 `openid avatar nickname offline_access`。
+> 短链服务以 Auth 的稳定 `uid`（`sub`）绑定本地账号，通过 UserInfo 读取昵称并用带 `avatar` 权限的令牌读取头像；不申请、不接收邮箱。
+> 短链服务在服务端在线确认会话并自动轮换刷新令牌；退出管理页时清除本地会话，并向 Auth 请求撤销本次登录的令牌。API 密钥仍然有效。
 
 **获取密钥：**登录 [短链管理](https://tio.fyi/) → 侧栏「API 密钥」→ 复制密钥。
 **重置密钥：**「API 密钥」页「当前密钥」卡片右上角的「重置密钥」按钮。重置后旧密钥**立即失效**，需重新同步配置。
