@@ -47,6 +47,10 @@ WXies Team 提供的各种实用工具 API 文档。
 
 ## 更新日志
 
+### 2026-12-21
+
+- 短链管理页登录改为仅按 Auth uid 识别账号，申请 `openid avatar nickname offline_access` 读取头像与昵称，不再获取邮箱；头像改由受 OAuth `avatar` 权限保护的接口提供。
+
 ### 2026-12-20
 
 - 短链管理页改用 OpenID Connect 登录，在线确认会话，退出时请求撤销登录令牌。API 密钥的使用方式不变。
