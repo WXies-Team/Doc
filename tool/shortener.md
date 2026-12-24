@@ -247,7 +247,7 @@ curl -X DELETE 'https://tio.fyi/api/v1/links/13' \
 | `422` | `invalid_url` / `invalid_code` / `type_not_supported` | 目标链接格式无效 / 短链代码格式非法 / 密钥调用非目标链接类型 |
 | `500` | `server_error` | 数据库或服务器异常 |
 
-WAF 拦截会直接返回 HTML 拦截页（`403`），不会进入应用；改用 `url_b64` 或调整目标地址后重试。
+WAF 拦截会直接返回 HTML 拦截页（`403`），不会进入应用；改用 `url_b64` 或调整目标链接后重试。
 
 :::tip 问题反馈
 遇到问题请前往 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 提问

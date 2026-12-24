@@ -19,6 +19,6 @@ features:
     details: 获取必应每日壁纸图片
     link: /tool/bing
   - title: 短链服务
-    details: 创建、查询、编辑与删除短链，支持自定义代码、过期与次数上限
+    details: 创建、查询、编辑与删除短链，支持指定短链代码、过期与次数上限
     link: /tool/shortener
 ---
