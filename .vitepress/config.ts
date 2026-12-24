@@ -15,7 +15,7 @@ export default defineConfig({
   lang: 'zh-Hans',
   base: '/',
   title: 'WXies Docs',
-  description: 'We Quest On and On',
+  description: 'WXies Team 工具 API 与产品文档',
   head: [
     // 与 Homepage 同一套图标（同一份 Apple 网格产物），本地托管不再跨站热链
     ['link', { rel: 'icon', href: asset('/favicon.ico'), sizes: '32x32' }],

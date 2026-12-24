@@ -4,8 +4,6 @@ outline: deep
 
 # API 文档
 
-WXies Team 提供的各种实用工具 API 文档。
-
 ## 工具列表
 
 | 工具 | 描述 | 接口地址 |
@@ -17,11 +15,11 @@ WXies Team 提供的各种实用工具 API 文档。
 
 ## 使用说明
 
-所有工具均通过 API 接口调用，接口地址、请求方法与返回格式见各接口页的「接口信息」表。
+接口地址、请求方法与返回格式见各接口页「接口信息」表。
 
 ### 调用方式
 
-- **请求方法**：读操作用 `GET`；短链服务的创建用 `POST`、编辑用 `PATCH`、删除用 `DELETE`
+- **请求方法**：读操作用 `GET`；短链服务创建用 `POST`、编辑用 `PATCH`、删除用 `DELETE`
 - **返回格式**：图片类接口返回 `302` 重定向到图片地址，其余返回 `JSON`（UTF-8）
 - **鉴权方式**：头像与壁纸接口无需鉴权，短链服务需 API 密钥
 
@@ -43,7 +41,7 @@ WXies Team 提供的各种实用工具 API 文档。
 | `422` | 语义校验失败（目标链接格式无效、短链代码格式非法等） |
 | `500` | 服务器内部错误（短链服务） |
 
-各接口的具体错误文案与返回体见对应页面的「错误处理」表。
+具体错误文案与返回体见各页面「错误处理」表。
 
 ## 更新日志
 
@@ -89,9 +87,9 @@ WXies Team 提供的各种实用工具 API 文档。
 - 完善 API 文档
 
 :::warning 版权声明
-部分代码来自互联网，如有侵权请前往 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 要求删除
+部分代码来自互联网；如有侵权，请通过 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 要求删除。
 :::
 
 :::tip 问题反馈
-遇到问题请前往 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 提问
+遇到问题请通过 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 提问。
 :::

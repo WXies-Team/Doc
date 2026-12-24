@@ -4,8 +4,6 @@ outline: deep
 
 # 获取 QQ 群头像
 
-通过 QQ 群号获取群头像。
-
 ## 接口信息
 
 | 项目 | 说明 |
@@ -44,7 +42,7 @@ https://api.horatio.cn/avatar/qqg.php?qqg=746950948
 
 ### 指定尺寸
 
-获取 100×100 中头像：
+获取 100×100 尺寸群头像：
 
 **请求链接：**
 
@@ -60,5 +58,5 @@ https://api.horatio.cn/avatar/qqg.php?qqg=746950948&s=2
 | `400` | 群号缺失或不是 5–12 位数字，返回 `{"code":400,"message":"请在 URL 中提供有效的 QQ 群号 (5-12位数字)","data":null}` |
 
 :::tip 问题反馈
-遇到问题请前往 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 提问
+遇到问题请通过 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 提问。
 :::
