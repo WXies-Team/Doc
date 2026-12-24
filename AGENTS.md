@@ -4,10 +4,10 @@ VitePress 文档站，服务 `doc.horatio.cn`；全站内容就是根目录 `.md
 
 ## 命令
 
-- 安装依赖：`npm install`
+- 安装依赖：`npm install`（缺依赖时可 `npm ci --prefer-offline --no-audit --no-fund --no-update-notifier`）
 - 本地预览：`npm run dev`
-- 构建与校验：`npm run build` → `dist/`；CI 检查 `dist/index.html` 存在
-- 无独立测试/lint；`npm run build` 是唯一门禁。不要跑不存在的 `npm run count`
+- 本地最小构建验证（编写代码时只跑它）：`npm run build` → `dist/`，并确认 `dist/index.html` 存在；无独立测试/lint，不要跑不存在的 `npm run count`
+- 完整构建/部署必须交给 GitHub Actions：`.github/workflows/deploy.yml` 负责 `npm ci`、构建、产物校验与 rsync 部署；本地不执行部署或重复 CI 的完整流程，需要部署/完整验证时推送或手动触发 workflow。
 
 ## 硬约束
 
@@ -20,4 +20,5 @@ VitePress 文档站，服务 `doc.horatio.cn`；全站内容就是根目录 `.md
 
 ## 验证
 
-- `npm run build` 退出 0 且 `dist/index.html` 存在；增删页面时 `sidebar` 已同步；法务文案的 `**生效日期：**` 已更新。未运行的检查注明。
+- 编写代码时本地只跑最小 build 验证：`npm run build` 退出 0 且 `dist/index.html` 存在；增删页面时 `sidebar` 已同步；法务文案的 `**生效日期：**` 已更新。未运行的检查注明。
+- 完整构建/部署由 `.github/workflows/deploy.yml` 在 GitHub Actions 执行；本地不执行部署或完整 CI 打包流程。
