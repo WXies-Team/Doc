@@ -14,7 +14,7 @@ outline: deep
 | 请求方法 | `GET` / `POST` / `PATCH` / `DELETE`，见各接口 |
 | 返回格式 | `JSON`（UTF-8） |
 | 鉴权方式 | `Authorization: Bearer <API密钥>`，见「鉴权」 |
-| 调用对象 | 本人名下短链；通过密钥调用时，创建与编辑仅限**链接（url）类型**，文本/Markdown 只能网页端维护 |
+| 调用对象 | 本人名下短链；通过密钥调用时，创建与编辑仅限**目标链接（url）类型**，文本和 Markdown 只能网页端维护 |
 | 管理页面 | `https://tio.fyi/`（短链，登录后管理）、`https://tio.fyi/api-key`（API 密钥） |
 
 ## 鉴权
@@ -116,8 +116,8 @@ outline: deep
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |
 | `code` | string | 新短链代码（同样受格式、保留字、占用校验） |
-| `url` / `url_b64` | string | 新目标地址（同创建规则） |
-| `wechat_allowed` | int | 仅链接类型有效；文本/Markdown 强制为 `1` |
+| `url` / `url_b64` | string | 新目标链接（同创建规则） |
+| `wechat_allowed` | int | 仅目标链接类型有效；文本和 Markdown 强制为 `1` |
 | `expire_days` | int | `0` = 清除过期；不传 = 保持原值 |
 | `max_clicks` | int | 空/`0` = 取消上限；不传 = 保持原值 |
 
@@ -150,8 +150,8 @@ outline: deep
 ## 跳转行为
 
 - 正常跳转：`302 Found`，不强缓存，编辑后立即生效。
-- 过期或次数达上限：返回 `410 Gone`「链接不可用」，副标题说明是过期还是次数用完。次数上限在服务端原子扣减，不会超发。
-- 禁止微信且来自微信内置浏览器：返回微信拦截页，不跳转。
+- 过期或次数达上限：返回 `410 Gone`「短链不可用」，副标题说明是短链已过期还是访问次数已达上限。次数上限在服务端原子扣减，不会超发。
+- 禁止微信且来自微信内置浏览器：返回微信拦截页，页面提示「该短链已设为禁止微信」，不跳转。
 - 文本/Markdown：直接返回内容页（同样计入点击数、受过期与次数上限约束）。
 
 ## 调用示例
@@ -233,21 +233,21 @@ curl -X DELETE 'https://tio.fyi/api/v1/links/13' \
 失败时返回非 2xx 状态码与统一错误体：
 
 ```json
-{ "error": { "code": "code_taken", "message": "该短链代码已被占用" } }
+{ "error": { "code": "code_taken", "message": "该短链代码已被占用，请换一个" } }
 ```
 
 | HTTP 状态码 | `error.code` | 说明 |
 | --- | --- | --- |
-| `400` | `empty_content` | `url` / `url_b64` 为空 |
+| `400` | `empty_content` | 目标链接或内容为空（目标链接类型提示「目标链接不能为空」，文本/Markdown 提示「内容不能为空」） |
 | `401` | `unauthorized` | 密钥缺失、错误或过期 |
 | `403` | `csrf_invalid` / `session_required` | 会话写操作缺少 CSRF；密钥调用了仅会话接口 |
 | `404` | `not_found` | 短链不存在或不属于当前用户（不区分两者，避免枚举） |
 | `405` | `method_not_allowed` | 路径存在但不支持该请求方法 |
 | `409` | `code_taken` / `code_reserved` | 代码已被占用 / 命中保留字 |
-| `422` | `invalid_url` / `invalid_code` / `type_not_supported` | 目标链接非法 / 代码格式非法 / 密钥调用非链接类型 |
+| `422` | `invalid_url` / `invalid_code` / `type_not_supported` | 目标链接格式无效 / 短链代码格式非法 / 密钥调用非目标链接类型 |
 | `500` | `server_error` | 数据库或服务器异常 |
 
-WAF 拦截会直接返回 HTML 拦截页（`403`），不会进入应用；改用 `url_b64` 或调整目标地址后重试。
+WAF 拦截会直接返回 HTML 拦截页（`403`），不会进入应用；改用 `url_b64` 或调整目标链接后重试。
 
 :::tip 问题反馈
 遇到问题请前往 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 提问
