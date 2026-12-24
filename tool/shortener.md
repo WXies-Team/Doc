@@ -231,7 +231,7 @@ curl -X DELETE 'https://tio.fyi/api/v1/links/13' \
 失败时返回非 2xx 状态码与统一错误体：
 
 ```json
-{ "error": { "code": "code_taken", "message": "该短链代码已被占用，请换一个" } }
+{ "error": { "code": "code_taken", "message": "该短链代码已被占用，请更换" } }
 ```
 
 | HTTP 状态码 | `error.code` | 说明 |
@@ -240,9 +240,9 @@ curl -X DELETE 'https://tio.fyi/api/v1/links/13' \
 | `401` | `unauthorized` | 密钥缺失、错误或过期 |
 | `403` | `csrf_invalid` / `session_required` | 会话写操作缺少 CSRF；密钥调用了仅会话接口 |
 | `404` | `not_found` | 短链不存在或不属于当前用户（不区分两者，避免枚举） |
-| `405` | `method_not_allowed` | 路径存在但不支持该请求方法 |
+| `405` | `method_not_allowed` | 路径存在但不支持该请求方法（JSON 提示「不支持的请求方法」） |
 | `409` | `code_taken` / `code_reserved` | 代码已被占用 / 命中保留字 |
-| `422` | `invalid_url` / `invalid_code` / `type_not_supported` | 目标链接格式无效 / 短链代码格式非法 / 密钥调用非目标链接类型 |
+| `422` | `invalid_url` / `invalid_code` / `type_not_supported` | 目标链接格式无效 / 短链代码须为 1–32 位字母或数字 / 密钥仅支持目标链接 |
 | `500` | `server_error` | 数据库或服务器异常 |
 
 WAF 拦截会直接返回 HTML 拦截页（`403`），不会进入应用；改用 `url_b64` 或调整目标链接后重试。
