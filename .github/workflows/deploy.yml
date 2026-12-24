@@ -30,10 +30,20 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+          # 本机 runner 专用：保留 node_modules 与 VitePress 缓存，避免每次清空
+          clean: false
 
       # 构建指令沿用原 deploy.sh（VitePress outDir 配置为 ./dist）
       - name: Install dependencies
-        run: npm ci
+        run: |
+          set -Eeuo pipefail
+          hash=$(sha256sum package.json package-lock.json | sha256sum | cut -d' ' -f1)
+          if [ -d node_modules ] && [ -f node_modules/.ci-lock-hash ] && [ "$(cat node_modules/.ci-lock-hash)" = "$hash" ]; then
+            echo "node_modules 与 lockfile 一致，跳过 npm ci"
+          else
+            npm ci --prefer-offline --no-audit --no-fund --no-update-notifier
+            printf '%s\n' "$hash" > node_modules/.ci-lock-hash
+          fi
 
       - name: Build
         run: npm run build
