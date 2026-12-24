@@ -4,7 +4,7 @@ outline: deep
 
 # 短链服务
 
-为 [tio.fyi](https://tio.fyi) 短链系统提供 REST 接口：创建、查看、编辑、删除短链，并支持密钥管理。
+为 [tio.fyi](https://tio.fyi) 提供 REST 接口，用于创建、查看、编辑和删除短链，并管理 API 密钥。
 
 ## 接口信息
 
@@ -19,11 +19,11 @@ outline: deep
 
 ## 鉴权
 
-每个用户拥有唯一 API 密钥，**一把密钥对应一个用户**，仅可操作该用户名下的短链。
+每个用户有唯一 API 密钥，**一把密钥对应一个用户**，只能操作该用户名下的短链。
 
 密钥为 64 位十六进制串（32 字节随机生成），首次访问短链管理页时自动生成。
 
-**四种携带方式（任选其一）：**
+**四种携带方式，任选其一：**
 
 | 方式 | 说明 |
 | --- | --- |
@@ -32,11 +32,11 @@ outline: deep
 | `?api_key=<密钥>` | 无法设置请求头的环境（如纯 GET 链接） |
 | JSON body 中的 `api_key` 字段 | 只想用一个 body 携带全部参数时 |
 
-会话登录态优先：浏览器带着登录 Cookie 请求接口时，按登录用户处理，不读密钥。会话态的写操作需要携带 `X-CSRF-Token`（来自管理页注入的 `window.__BOOTSTRAP__.csrf`）；密钥调用不需要。
+会话登录态优先：浏览器携带登录 Cookie 请求接口时，按登录用户处理，不读密钥。会话态的写操作需要携带 `X-CSRF-Token`（来自管理页注入的 `window.__BOOTSTRAP__.csrf`）；密钥调用不需要。
 
-> 网页登录会跳转到 auth.horatio.cn，使用 OpenID Connect 授权码流程（PKCE S256），申请 `openid avatar nickname offline_access`。
-> 短链服务以 Auth 的稳定 `uid`（`sub`）绑定本地账号，通过 UserInfo 读取昵称并用带 `avatar` 权限的令牌读取头像；不申请、不接收邮箱。
-> 短链服务在服务端在线确认会话并自动轮换刷新令牌；退出管理页时清除本地会话，并向 Auth 请求撤销本次登录的令牌。API 密钥仍然有效。
+> 网页登录跳转至 auth.horatio.cn，使用 OpenID Connect 授权码流程（PKCE S256），申请 `openid avatar nickname offline_access`。
+> 短链服务以 Auth 的稳定 `uid`（`sub`）绑定本地账号，通过 UserInfo 读取昵称，并用带 `avatar` 权限的令牌读取头像；不申请、不接收邮箱。
+> 服务端在线确认会话并自动轮换刷新令牌；退出管理页时清除本地会话，并向 Auth 请求撤销本次登录令牌。API 密钥仍然有效。
 
 **获取密钥：**登录 [短链管理](https://tio.fyi/) → 侧栏「API 密钥」→ 复制密钥。
 **重置密钥：**「API 密钥」页「当前密钥」卡片右上角的「重置密钥」按钮。重置后旧密钥**立即失效**，需重新同步配置。
@@ -46,8 +46,6 @@ outline: deep
 :::
 
 ## 短链对象
-
-所有返回短链的接口都使用同一形态：
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -94,7 +92,7 @@ outline: deep
 
 ### 统计总览
 
-`GET /api/v1/stats` 返回本人短链的汇总数据：
+`GET /api/v1/stats` 返回本人短链汇总：
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -233,7 +231,7 @@ curl -X DELETE 'https://tio.fyi/api/v1/links/13' \
 失败时返回非 2xx 状态码与统一错误体：
 
 ```json
-{ "error": { "code": "code_taken", "message": "该短链代码已被占用，请换一个" } }
+{ "error": { "code": "code_taken", "message": "该短链代码已被占用，请更换" } }
 ```
 
 | HTTP 状态码 | `error.code` | 说明 |
@@ -242,13 +240,13 @@ curl -X DELETE 'https://tio.fyi/api/v1/links/13' \
 | `401` | `unauthorized` | 密钥缺失、错误或过期 |
 | `403` | `csrf_invalid` / `session_required` | 会话写操作缺少 CSRF；密钥调用了仅会话接口 |
 | `404` | `not_found` | 短链不存在或不属于当前用户（不区分两者，避免枚举） |
-| `405` | `method_not_allowed` | 路径存在但不支持该请求方法 |
+| `405` | `method_not_allowed` | 路径存在但不支持该请求方法（JSON 提示「不支持的请求方法」） |
 | `409` | `code_taken` / `code_reserved` | 代码已被占用 / 命中保留字 |
-| `422` | `invalid_url` / `invalid_code` / `type_not_supported` | 目标链接格式无效 / 短链代码格式非法 / 密钥调用非目标链接类型 |
+| `422` | `invalid_url` / `invalid_code` / `type_not_supported` | 目标链接格式无效 / 短链代码须为 1–32 位字母或数字 / 密钥仅支持目标链接 |
 | `500` | `server_error` | 数据库或服务器异常 |
 
 WAF 拦截会直接返回 HTML 拦截页（`403`），不会进入应用；改用 `url_b64` 或调整目标链接后重试。
 
 :::tip 问题反馈
-遇到问题请前往 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 提问
+遇到问题请通过 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 提问。
 :::

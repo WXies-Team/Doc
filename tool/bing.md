@@ -4,8 +4,6 @@ outline: deep
 
 # 必应每日壁纸
 
-获取必应每日壁纸图片。
-
 ## 接口信息
 
 | 项目 | 说明 |
@@ -119,8 +117,6 @@ https://api.horatio.cn/tool/bing.php?rand=true
 
 ### 获取图片信息
 
-返回图片的详细信息（JSON）：
-
 **请求链接：**
 
 ```text
@@ -167,5 +163,5 @@ https://api.horatio.cn/tool/bing.php?day=-1&size=1366x768
 | `502` | 无法获取必应壁纸数据（上游失败），请稍后重试 |
 
 :::tip 问题反馈
-遇到问题请前往 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 提问
+遇到问题请通过 [GitHub Issues](https://github.com/WXies-Team/Doc/issues) 提问。
 :::
